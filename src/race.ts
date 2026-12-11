@@ -201,9 +201,8 @@ export class Race {
     }
     // Vueltas y meta
     if (!c.finished) {
-      const lapNow = Math.max(0, c.lap);
-      if (c.lap > 0 && lapNow > c.lastLap) { const lt = this.time - c.lapStart; c.bestLap = Math.min(c.bestLap, lt); c.lapStart = this.time; this.events.push({ kind: 'lap', car: c, value: lapNow + 1 }); }
-      c.lastLap = lapNow;
+      // lastLap es la vuelta más alta alcanzada: cruzar la meta en reversa y volver a cruzarla no cuenta otra vuelta.
+      if (c.lap > c.lastLap) { const lt = this.time - c.lapStart; c.bestLap = Math.min(c.bestLap, lt); c.lapStart = this.time; c.lastLap = c.lap; this.events.push({ kind: 'lap', car: c, value: c.lap + 1 }); }
       if (c.lap >= LAPS) { c.finished = true; c.time = this.time; this.events.push({ kind: 'finish', car: c }); }
     }
     this.sync(c, dt);
